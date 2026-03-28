@@ -1,0 +1,311 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A10000010000000000000001 /* GasUpApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000110000000000000001 /* GasUpApp.swift */; };
+		A10000020000000000000001 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000120000000000000001 /* AppDelegate.swift */; };
+		A10000030000000000000001 /* MaximStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000130000000000000001 /* MaximStore.swift */; };
+		A10000040000000000000001 /* PeekPresentationModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000140000000000000001 /* PeekPresentationModel.swift */; };
+		A10000050000000000000001 /* PeekCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000150000000000000001 /* PeekCardView.swift */; };
+		A10000060000000000000001 /* PeekPanelController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000160000000000000001 /* PeekPanelController.swift */; };
+		A10000070000000000000001 /* NotchTriggerController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000170000000000000001 /* NotchTriggerController.swift */; };
+		A10000090000000000000001 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A10000190000000000000001 /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		A10000110000000000000001 /* GasUpApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GasUpApp.swift; sourceTree = "<group>"; };
+		A10000120000000000000001 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		A10000130000000000000001 /* MaximStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MaximStore.swift; sourceTree = "<group>"; };
+		A10000140000000000000001 /* PeekPresentationModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeekPresentationModel.swift; sourceTree = "<group>"; };
+		A10000150000000000000001 /* PeekCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeekCardView.swift; sourceTree = "<group>"; };
+		A10000160000000000000001 /* PeekPanelController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeekPanelController.swift; sourceTree = "<group>"; };
+		A10000170000000000000001 /* NotchTriggerController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotchTriggerController.swift; sourceTree = "<group>"; };
+		A10000180000000000000001 /* GasUp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GasUp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A10000190000000000000001 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A10000210000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A10000310000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				A10000320000000000000001 /* GasUp */,
+				A10000330000000000000001 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A10000320000000000000001 /* GasUp */ = {
+			isa = PBXGroup;
+			children = (
+				A10000190000000000000001 /* Assets.xcassets */,
+				A10000340000000000000001 /* App */,
+				A10000350000000000000001 /* Controllers */,
+				A10000360000000000000001 /* Models */,
+				A10000380000000000000001 /* Services */,
+				A10000370000000000000001 /* Views */,
+			);
+			path = GasUp;
+			sourceTree = "<group>";
+		};
+		A10000330000000000000001 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A10000180000000000000001 /* GasUp.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A10000340000000000000001 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				A10000120000000000000001 /* AppDelegate.swift */,
+				A10000110000000000000001 /* GasUpApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		A10000350000000000000001 /* Controllers */ = {
+			isa = PBXGroup;
+			children = (
+				A10000170000000000000001 /* NotchTriggerController.swift */,
+				A10000160000000000000001 /* PeekPanelController.swift */,
+			);
+			path = Controllers;
+			sourceTree = "<group>";
+		};
+		A10000360000000000000001 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				A10000130000000000000001 /* MaximStore.swift */,
+				A10000140000000000000001 /* PeekPresentationModel.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		A10000370000000000000001 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				A10000150000000000000001 /* PeekCardView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		A10000380000000000000001 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A10000410000000000000001 /* GasUp */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A10000510000000000000001 /* Build configuration list for PBXNativeTarget "GasUp" */;
+			buildPhases = (
+				A10000220000000000000001 /* Sources */,
+				A10000210000000000000001 /* Frameworks */,
+				A10000230000000000000001 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = GasUp;
+			productName = GasUp;
+			productReference = A10000180000000000000001 /* GasUp.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A10000610000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2600;
+				LastUpgradeCheck = 2600;
+				TargetAttributes = {
+					A10000410000000000000001 = {
+						CreatedOnToolsVersion = 26.4;
+					};
+				};
+			};
+			buildConfigurationList = A10000500000000000000001 /* Build configuration list for PBXProject "GasUp" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = A10000310000000000000001;
+			productRefGroup = A10000330000000000000001 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A10000410000000000000001 /* GasUp */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A10000230000000000000001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000090000000000000001 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A10000220000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000020000000000000001 /* AppDelegate.swift in Sources */,
+				A10000010000000000000001 /* GasUpApp.swift in Sources */,
+				A10000030000000000000001 /* MaximStore.swift in Sources */,
+				A10000070000000000000001 /* NotchTriggerController.swift in Sources */,
+				A10000050000000000000001 /* PeekCardView.swift in Sources */,
+				A10000060000000000000001 /* PeekPanelController.swift in Sources */,
+				A10000040000000000000001 /* PeekPresentationModel.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		A10000710000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		A10000720000000000000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		A10000730000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGNING_ALLOWED = NO;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_APP_SANDBOX = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = GasUp;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				INFOPLIST_KEY_LSUIElement = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.codex.GasUp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		A10000740000000000000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGNING_ALLOWED = NO;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_APP_SANDBOX = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = GasUp;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				INFOPLIST_KEY_LSUIElement = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.codex.GasUp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A10000500000000000000001 /* Build configuration list for PBXProject "GasUp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A10000710000000000000001 /* Debug */,
+				A10000720000000000000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A10000510000000000000001 /* Build configuration list for PBXNativeTarget "GasUp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A10000730000000000000001 /* Debug */,
+				A10000740000000000000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A10000610000000000000001 /* Project object */;
+}
