@@ -17,7 +17,8 @@ permissions:
 jobs:
   build-and-test:
     name: Build and test
-    runs-on: macos-26
+    # Intel runners: GitHub's arm64 Mac runners were too busy to pick up two of the first three runs.
+    runs-on: macos-26-intel
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -32,7 +33,9 @@ jobs:
           set -o pipefail
           swift test 2>&1 | tee test.log
 
+      # Runs even when a test fails, so one run reports both kinds of problem.
       - name: Build app
+        if: success() || failure()
         run: |
           set -o pipefail
           xcodebuild \
