@@ -15,6 +15,16 @@
 		A10000060000000000000001 /* PeekPanelController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000160000000000000001 /* PeekPanelController.swift */; };
 		A10000070000000000000001 /* NotchTriggerController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000170000000000000001 /* NotchTriggerController.swift */; };
 		A10000090000000000000001 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A10000190000000000000001 /* Assets.xcassets */; };
+		A1000A000000000000000001 /* Maxim.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000B000000000000000001 /* Maxim.swift */; };
+		A1000A010000000000000001 /* MaximParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000B010000000000000001 /* MaximParser.swift */; };
+		A1000A020000000000000001 /* ShuffleBag.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000B020000000000000001 /* ShuffleBag.swift */; };
+		A1000A030000000000000001 /* ReadingTime.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000B030000000000000001 /* ReadingTime.swift */; };
+		A1000A040000000000000001 /* Countdown.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000B040000000000000001 /* Countdown.swift */; };
+		A1000A050000000000000001 /* PopupSchedule.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000B050000000000000001 /* PopupSchedule.swift */; };
+		A1000A060000000000000001 /* NotchGeometry.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000B060000000000000001 /* NotchGeometry.swift */; };
+		A1000A070000000000000001 /* DefaultMaxims.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000B070000000000000001 /* DefaultMaxims.swift */; };
+		A1000A080000000000000001 /* MaximLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000B080000000000000001 /* MaximLibrary.swift */; };
+		A1000A090000000000000001 /* Preferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000B090000000000000001 /* Preferences.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -27,6 +37,16 @@
 		A10000170000000000000001 /* NotchTriggerController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotchTriggerController.swift; sourceTree = "<group>"; };
 		A10000180000000000000001 /* GasUp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GasUp.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A10000190000000000000001 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A1000B000000000000000001 /* Maxim.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Maxim.swift; sourceTree = "<group>"; };
+		A1000B010000000000000001 /* MaximParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MaximParser.swift; sourceTree = "<group>"; };
+		A1000B020000000000000001 /* ShuffleBag.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShuffleBag.swift; sourceTree = "<group>"; };
+		A1000B030000000000000001 /* ReadingTime.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReadingTime.swift; sourceTree = "<group>"; };
+		A1000B040000000000000001 /* Countdown.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Countdown.swift; sourceTree = "<group>"; };
+		A1000B050000000000000001 /* PopupSchedule.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PopupSchedule.swift; sourceTree = "<group>"; };
+		A1000B060000000000000001 /* NotchGeometry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotchGeometry.swift; sourceTree = "<group>"; };
+		A1000B070000000000000001 /* DefaultMaxims.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DefaultMaxims.swift; sourceTree = "<group>"; };
+		A1000B080000000000000001 /* MaximLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MaximLibrary.swift; sourceTree = "<group>"; };
+		A1000B090000000000000001 /* Preferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Preferences.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -54,6 +74,7 @@
 				A10000190000000000000001 /* Assets.xcassets */,
 				A10000340000000000000001 /* App */,
 				A10000350000000000000001 /* Controllers */,
+				A1000C000000000000000001 /* Core */,
 				A10000360000000000000001 /* Models */,
 				A10000380000000000000001 /* Services */,
 				A10000370000000000000001 /* Views */,
@@ -90,7 +111,6 @@
 		A10000360000000000000001 /* Models */ = {
 			isa = PBXGroup;
 			children = (
-				A10000130000000000000001 /* MaximStore.swift */,
 				A10000140000000000000001 /* PeekPresentationModel.swift */,
 			);
 			path = Models;
@@ -107,8 +127,26 @@
 		A10000380000000000000001 /* Services */ = {
 			isa = PBXGroup;
 			children = (
+				A1000B080000000000000001 /* MaximLibrary.swift */,
+				A1000B090000000000000001 /* Preferences.swift */,
 			);
 			path = Services;
+			sourceTree = "<group>";
+		};
+		A1000C000000000000000001 /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				A1000B040000000000000001 /* Countdown.swift */,
+				A1000B070000000000000001 /* DefaultMaxims.swift */,
+				A1000B000000000000000001 /* Maxim.swift */,
+				A1000B010000000000000001 /* MaximParser.swift */,
+				A10000130000000000000001 /* MaximStore.swift */,
+				A1000B060000000000000001 /* NotchGeometry.swift */,
+				A1000B050000000000000001 /* PopupSchedule.swift */,
+				A1000B030000000000000001 /* ReadingTime.swift */,
+				A1000B020000000000000001 /* ShuffleBag.swift */,
+			);
+			path = Core;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -181,6 +219,16 @@
 			buildActionMask = 2147483647;
 			files = (
 				A10000020000000000000001 /* AppDelegate.swift in Sources */,
+				A1000A000000000000000001 /* Maxim.swift in Sources */,
+				A1000A010000000000000001 /* MaximParser.swift in Sources */,
+				A1000A020000000000000001 /* ShuffleBag.swift in Sources */,
+				A1000A030000000000000001 /* ReadingTime.swift in Sources */,
+				A1000A040000000000000001 /* Countdown.swift in Sources */,
+				A1000A050000000000000001 /* PopupSchedule.swift in Sources */,
+				A1000A060000000000000001 /* NotchGeometry.swift in Sources */,
+				A1000A070000000000000001 /* DefaultMaxims.swift in Sources */,
+				A1000A080000000000000001 /* MaximLibrary.swift in Sources */,
+				A1000A090000000000000001 /* Preferences.swift in Sources */,
 				A10000010000000000000001 /* GasUpApp.swift in Sources */,
 				A10000030000000000000001 /* MaximStore.swift in Sources */,
 				A10000070000000000000001 /* NotchTriggerController.swift in Sources */,

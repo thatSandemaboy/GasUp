@@ -8,7 +8,6 @@ final class PeekPanelController: NSObject {
         static let statusPadding: CGFloat = 10
         static let notchOverlap: CGFloat = 12
         static let screenInset: CGFloat = 8
-        static let autoDismissDelay: TimeInterval = 5
     }
 
     private let maximStore: MaximStore
@@ -62,17 +61,69 @@ final class PeekPanelController: NSObject {
 
     func setTriggerHovered(_ isHovered: Bool) {
         presentationModel.isTriggerHovered = isHovered
+        updateCountdownHold()
+    }
+
+    private func setPanelHovered(_ isHovered: Bool) {
+        presentationModel.isPanelHovered = isHovered
+        updateCountdownHold()
     }
 
     private func show(frame: CGRect) {
         autoDismissWorkItem?.cancel()
         let panel = makePanelIfNeeded()
         panel.setFrame(frame, display: true)
-        presentationModel.openedAt = Date()
         presentationModel.isOpen = true
         panel.orderFrontRegardless()
         installEscapeMonitorIfNeeded()
+        startCountdown()
+    }
+
+    private var isPointerOverCard: Bool {
+        presentationModel.isPanelHovered || presentationModel.isTriggerHovered
+    }
+
+    /// Gives the maxim on screen its full reading time, starting now.
+    private func startCountdown() {
+        let now = Date()
+        var countdown = Countdown(duration: ReadingTime.seconds(for: maximStore.current), now: now)
+
+        if isPointerOverCard {
+            countdown.hold(at: now)
+        }
+
+        presentationModel.countdown = countdown
         scheduleAutoDismiss()
+    }
+
+    /// Stops the clock while the pointer is over the card or the notch, and restarts it afterwards.
+    private func updateCountdownHold() {
+        guard isVisible else { return }
+
+        let now = Date()
+        var countdown = presentationModel.countdown
+
+        if isPointerOverCard {
+            countdown.hold(at: now)
+        } else {
+            countdown.resume(at: now)
+        }
+
+        guard countdown != presentationModel.countdown else { return }
+
+        presentationModel.countdown = countdown
+        scheduleAutoDismiss()
+    }
+
+    private func showNextMaxim() {
+        maximStore.showNext()
+        startCountdown()
+    }
+
+    private func copyCurrentMaxim() {
+        let pasteboard = NSPasteboard.general
+        pasteboard.clearContents()
+        pasteboard.setString(maximStore.current.attributed, forType: .string)
     }
 
     private func makePanelIfNeeded() -> NSPanel {
@@ -113,10 +164,16 @@ final class PeekPanelController: NSObject {
             maximStore: maximStore,
             presentationModel: presentationModel,
             onNext: { [weak self] in
-                self?.maximStore.advance()
+                self?.showNextMaxim()
+            },
+            onCopy: { [weak self] in
+                self?.copyCurrentMaxim()
             },
             onClose: { [weak self] in
                 self?.hide()
+            },
+            onHoverChanged: { [weak self] isHovered in
+                self?.setPanelHovered(isHovered)
             }
         )
     }
@@ -141,12 +198,18 @@ final class PeekPanelController: NSObject {
     }
 
     private func scheduleAutoDismiss() {
+        autoDismissWorkItem?.cancel()
+        autoDismissWorkItem = nil
+
+        let countdown = presentationModel.countdown
+        guard !countdown.isHeld else { return }
+
         let workItem = DispatchWorkItem { [weak self] in
             self?.hide()
         }
 
         autoDismissWorkItem = workItem
-        DispatchQueue.main.asyncAfter(deadline: .now() + Layout.autoDismissDelay, execute: workItem)
+        DispatchQueue.main.asyncAfter(deadline: .now() + countdown.remaining(at: Date()), execute: workItem)
     }
 
     private func panelFrame(for anchor: Anchor, on screen: NSScreen) -> CGRect {

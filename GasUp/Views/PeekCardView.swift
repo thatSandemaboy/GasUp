@@ -2,17 +2,21 @@ import SwiftUI
 
 struct PeekCardView: View {
     private enum Layout {
-        static let lifetime: TimeInterval = 5
         static let size = CGSize(width: 456, height: 278)
         static let cornerRadius: CGFloat = 32
         static let quoteMaxWidth: CGFloat = 344
+        static let copiedFeedbackSeconds = 1.2
     }
 
     @ObservedObject var maximStore: MaximStore
     @ObservedObject var presentationModel: PeekPresentationModel
 
     let onNext: () -> Void
+    let onCopy: () -> Void
     let onClose: () -> Void
+    let onHoverChanged: (Bool) -> Void
+
+    @State private var copiedAt: Date?
 
     var body: some View {
         Group {
@@ -26,12 +30,19 @@ struct PeekCardView: View {
         .clipShape(RoundedRectangle(cornerRadius: Layout.cornerRadius, style: .continuous))
         .shadow(color: Color.black.opacity(0.18), radius: 22, y: 14)
         .onHover { isHovered in
-            presentationModel.isPanelHovered = isHovered
+            onHoverChanged(isHovered)
+        }
+        .task(id: copiedAt) {
+            guard copiedAt != nil else { return }
+            try? await Task.sleep(for: .seconds(Layout.copiedFeedbackSeconds))
+            if !Task.isCancelled {
+                copiedAt = nil
+            }
         }
     }
 
     private var quoteMetrics: QuoteMetrics {
-        QuoteMetrics(for: maximStore.currentMaxim)
+        QuoteMetrics(for: maximStore.current.text)
     }
 
     @available(macOS 26.0, *)
@@ -69,75 +80,80 @@ struct PeekCardView: View {
     }
 
     private var quoteStage: some View {
-        VStack {
-            Text(maximStore.currentMaxim)
+        VStack(spacing: 12) {
+            // Long maxims from a personal library shrink to fit instead of running off the card.
+            Text(maximStore.current.text)
                 .font(.system(size: quoteMetrics.fontSize, weight: quoteMetrics.fontWeight, design: .default))
                 .foregroundStyle(Color.black.opacity(0.82))
                 .lineSpacing(quoteMetrics.lineSpacing)
                 .multilineTextAlignment(.center)
-                .fixedSize(horizontal: false, vertical: true)
+                .minimumScaleFactor(0.5)
                 .frame(maxWidth: Layout.quoteMaxWidth)
-                .padding(.horizontal, 40)
-                .padding(.vertical, 30)
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .scaleEffect(presentationModel.isOpen ? 1 : 0.985)
-                .opacity(presentationModel.isOpen ? 1 : 0.82)
-                .animation(.easeOut(duration: 0.22), value: presentationModel.isOpen)
+
+            if let author = maximStore.current.author {
+                Text(author)
+                    .font(.system(size: 13, weight: .medium, design: .default))
+                    .foregroundStyle(Color.black.opacity(0.46))
+                    .lineLimit(1)
+                    .truncationMode(.tail)
+                    .frame(maxWidth: Layout.quoteMaxWidth)
+            }
         }
+        .padding(.horizontal, 40)
+        .padding(.vertical, 16)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .scaleEffect(presentationModel.isOpen ? 1 : 0.985)
+        .opacity(presentationModel.isOpen ? 1 : 0.82)
+        .animation(.easeOut(duration: 0.22), value: presentationModel.isOpen)
     }
 
-    @ViewBuilder
     private func controls(glassy: Bool) -> some View {
         HStack(spacing: 10) {
-            nextButton(glassy: glassy)
+            controlButton(
+                copiedAt == nil ? "doc.on.doc" : "checkmark",
+                label: copiedAt == nil ? "Copy" : "Copied",
+                glassy: glassy
+            ) {
+                onCopy()
+                copiedAt = Date()
+            }
 
-            closeButton
+            controlButton("arrow.clockwise", label: "Another", glassy: glassy, action: onNext)
+
+            controlButton("xmark", label: "Close", glassy: glassy, action: onClose)
         }
         .opacity(presentationModel.isPanelHovered ? 0.92 : 0.42)
         .animation(.easeOut(duration: 0.18), value: presentationModel.isPanelHovered)
     }
 
     @ViewBuilder
-    private func nextButton(glassy: Bool) -> some View {
+    private func controlButton(
+        _ systemName: String,
+        label: String,
+        glassy: Bool,
+        action: @escaping () -> Void
+    ) -> some View {
         if glassy, #available(macOS 26.0, *) {
-            Button(action: onNext) {
-                Image(systemName: "arrow.clockwise")
+            Button(action: action) {
+                Image(systemName: systemName)
                     .font(.system(size: 10, weight: .medium))
                     .frame(width: 24, height: 24)
             }
             .buttonStyle(.glass)
             .tint(.black.opacity(0.2))
+            .help(label)
+            .accessibilityLabel(label)
         } else {
-            Button(action: onNext) {
-                Image(systemName: "arrow.clockwise")
+            Button(action: action) {
+                Image(systemName: systemName)
                     .font(.system(size: 10, weight: .medium))
                     .foregroundStyle(.black.opacity(0.5))
                     .frame(width: 24, height: 24)
                     .background(.black.opacity(0.04), in: Circle())
             }
             .buttonStyle(.plain)
-        }
-    }
-
-    @ViewBuilder
-    private var closeButton: some View {
-        if #available(macOS 26.0, *) {
-            Button(action: onClose) {
-                Image(systemName: "xmark")
-                    .font(.system(size: 9, weight: .medium))
-                    .frame(width: 24, height: 24)
-            }
-            .buttonStyle(.glass)
-            .tint(.black.opacity(0.2))
-        } else {
-            Button(action: onClose) {
-                Image(systemName: "xmark")
-                    .font(.system(size: 9, weight: .medium))
-                    .foregroundStyle(.black.opacity(0.5))
-                    .frame(width: 24, height: 24)
-                    .background(.black.opacity(0.04), in: Circle())
-            }
-            .buttonStyle(.plain)
+            .help(label)
+            .accessibilityLabel(label)
         }
     }
 
@@ -174,8 +190,7 @@ struct PeekCardView: View {
 
     private var countdown: some View {
         TimelineView(.animation) { context in
-            let elapsed = context.date.timeIntervalSince(presentationModel.openedAt)
-            let remaining = max(0, 1 - elapsed / Layout.lifetime)
+            let remaining = presentationModel.countdown.fraction(at: context.date)
 
             Capsule()
                 .fill(.black.opacity(0.08))
@@ -232,9 +247,13 @@ private struct QuoteMetrics {
             fontSize = 27
             lineSpacing = 5
             fontWeight = .medium
-        default:
+        case ..<260:
             fontSize = 24
             lineSpacing = 4
+            fontWeight = .medium
+        default:
+            fontSize = 20
+            lineSpacing = 3
             fontWeight = .medium
         }
     }
