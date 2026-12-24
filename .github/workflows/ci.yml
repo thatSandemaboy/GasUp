@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   pull_request:
+  # Lets the build be started by hand from the Actions tab, for when GitHub's Mac runners are busy.
+  workflow_dispatch:
 
 concurrency:
   group: ci-${{ github.ref }}
