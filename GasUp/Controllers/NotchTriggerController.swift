@@ -5,6 +5,7 @@ final class NotchTriggerController: NSObject {
     private enum Layout {
         static let triggerSize = CGSize(width: 240, height: 32)
         static let topInset: CGFloat = 6
+        static let notchPadding: CGFloat = 6
     }
 
     private let onOpenRequest: (CGRect, NSScreen) -> Void
@@ -157,6 +158,17 @@ final class NotchTriggerController: NSObject {
     }
 
     private func triggerFrame(on screen: NSScreen) -> CGRect {
+        // On a notched display, cover the notch itself so the menu bar on either side stays clickable.
+        if let notchFrame = NotchGeometry.notchFrame(
+            screenFrame: screen.frame,
+            topInset: screen.safeAreaInsets.top,
+            leftAreaWidth: screen.auxiliaryTopLeftArea?.width,
+            rightAreaWidth: screen.auxiliaryTopRightArea?.width,
+            padding: Layout.notchPadding
+        ) {
+            return notchFrame
+        }
+
         let x = screen.frame.midX - Layout.triggerSize.width / 2
         let y = screen.frame.maxY - Layout.triggerSize.height - Layout.topInset
         return CGRect(origin: CGPoint(x: x, y: y), size: Layout.triggerSize)
